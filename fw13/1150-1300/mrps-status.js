@@ -6,6 +6,7 @@
   var card = document.getElementById("status-card");
   var debugMode = /(?:\?|&)debug=1(?:&|$)/.test(location.search);
   var lastValue = "";
+  var successLocked = false;
 
   if (debugMode) document.body.className += " debug-mode";
 
@@ -19,11 +20,12 @@
     var raw = rawState && rawState.textContent ? rawState.textContent : "";
     var rawClass = rawState && rawState.className ? rawState.className : "";
     var value = raw + "|" + rawClass;
-    if (!raw || value === lastValue) return;
+    if (!raw || value === lastValue || successLocked) return;
     lastValue = value;
 
     if (/BERHASIL/i.test(raw)) {
       show("تم تهكير جهازك بنجاح", "اضغط زر PS للخروج والعودة إلى القائمة الرئيسية.", "success");
+      successLocked = true;
     } else if (/REBOOT|Gagal|FAILED|FAIL|ERROR|see log|no win|no commit|no offsets|could not|refusing|wrong|missing/i.test(raw) || /bad/i.test(rawClass)) {
       if (/REBOOT|Gagal/i.test(raw)) {
         show("يجب إعادة تشغيل الجهاز", "اضغط مطولًا على زر PS ثم اختر Power وبعدها Restart PS4.", "failure");
@@ -47,12 +49,15 @@
     }
   }
 
-  window.setInterval(translate, 150);
-  window.addEventListener("error", function () {
-    show("حدث خطأ أثناء التشغيل", "أعد تشغيل الجهاز ثم حاول مرة أخرى.", "failure");
-  }, false);
-  window.addEventListener("unhandledrejection", function () {
-    show("لم تكتمل محاولة التهكير", "أعد تشغيل الجهاز ثم حاول مرة أخرى.", "failure");
-  }, false);
+  if (rawState && window.MutationObserver) {
+    var observer = new MutationObserver(translate);
+    observer.observe(rawState, {
+      childList: true,
+      characterData: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["class"]
+    });
+  }
   translate();
 })();
