@@ -426,3 +426,39 @@ html, body {
     .btn-tool, .btn-social { min-height: 40px; padding: 8px 14px; font-size: 15px; }
     .footer-bar { padding: 8px 15px; font-size: 15px; }
 }
+
+/* Exclusive 13.52 Card */
+.card-exclusive {
+    border-color: #00e5ff;
+    box-shadow: 0 0 14px rgba(0,229,255,.35);
+}
+.card-exclusive:hover {
+    border-color: #ffbe0b;
+    box-shadow: 0 0 28px rgba(255,190,11,.8);
+}
+.exclusive-badge {
+    position:absolute;
+    top:10px;
+    right:12px;
+    font-size:11px;
+    padding:3px 8px;
+    border-radius:12px;
+    color:#041018;
+    background:#ffbe0b;
+    font-weight:800;
+}
+
+
+/* Center PS5 card (third featured card) */
+.featured-grid .card-ps5 {
+    grid-column: 1 / -1;
+    width: 58%;
+    margin: 0 auto;
+}
+
+@media (max-width: 850px) {
+    .featured-grid .card-ps5 {
+        width: 100%;
+        grid-column: auto;
+    }
+}
